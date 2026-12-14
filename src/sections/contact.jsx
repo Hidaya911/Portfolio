@@ -1,88 +1,52 @@
 import "../styles/contact.css";
+import { motion } from "motion/react";
+import { SectionHeading } from "../components/ui.jsx";
+import { fadeUp, inViewProps, stagger, trackSpotlight } from "../components/motion.js";
+
+const contactLinks = [
+  { label: "GITHUB", url: "https://github.com/Hidaya911", iconClass: "bi bi-github", accent: "blue" },
+  { label: "EMAIL", url: "mailto:hidaya.abo.oyoune.assud@gmail.com", iconClass: "bi bi-envelope-fill", accent: "purple" },
+  {
+    label: "LINKEDIN",
+    url: "https://www.linkedin.com/in/hidaya-abou-al-oyoun-assud/",
+    iconClass: "bi bi-linkedin",
+    accent: "yellow",
+  },
+];
+
 function Contact() {
-  const contactLinks = [
-    {
-      label: "GITHUB",
-   
-      url: "https://github.com/Hidaya911", 
-      iconClass: "bi bi-github",
-      boxClass: "box-blue"
-    },
-    {
-      label: "EMAIL",
-    
-      url: "mailto:hidaya.abo.oyoune.assud@gmail.com", 
-      iconClass: "bi bi-envelope-fill",
-      boxClass: "box-purple"
-    },
-    {
-      label: "LINKEDIN",
-      
-      url: "https://www.linkedin.com/in/hidaya-abou-al-oyoun-assud/", 
-      iconClass: "bi bi-linkedin",
-      boxClass: "box-yellow"
-    }
-  ];
-
   return (
-    <section id="contact" className="contact-section d-flex align-items-center">
-      <div className="container-fluid px-3 px-sm-4 px-md-5">
-        
-      
-        <div className="row mb-5">
-          <div className="col-12 text-start">
-            <div className="contact-tag d-flex align-items-center gap-2 mb-3">
-              <div className="tag-dots">
-                <span className="dot dot-blue"></span>
-                <span className="dot dot-yellow"></span>
-                <span className="dot dot-magenta"></span>
-              </div>
-              <span className="line-separator"></span>
-              <span className="tag-text fw-bold text-uppercase">Let's Connect</span>
-            </div>
-            <h2 className="contact-title fw-bold text-white m-0 display-5">
-              Get in touch
-            </h2>
-          </div>
-        </div>
+    <section id="contact" className="section contact-section">
+      <div className="contact-glow" aria-hidden="true" />
+      <div className="container">
+        <SectionHeading tag="Let's Connect" title="Get in touch" />
 
-        {/*  Container of grid */}
-        <div className="row contact-grid-container rounded g-0 overflow-hidden mb-4">
-          {contactLinks.map((link, index) => (
-            <div key={index} className="col-12 col-lg-4 border-grid-segment">
-              <a 
-                href={link.url} 
-                className="contact-card-link d-flex align-items-center gap-3 p-4 h-100 text-decoration-none"
-                target="_blank" 
-                rel="noreferrer"
-              >
-                {/* Icon Box */}
-                <div className={`flex-shrink-0 contact-icon-box rounded d-flex align-items-center justify-content-center ${link.boxClass}`}>
-                  <i className={`${link.iconClass} fs-5`}></i>
-                </div>
-                
-                {/* data */}
-                <div className="contact-meta">
-                  <div className="label fw-bold small tracking-wide mb-0.5">
-                    {link.label}
-                  </div>
-                 
-                </div>
-              </a>
-            </div>
+        <motion.div className="contact-grid" variants={stagger(0.1)} {...inViewProps}>
+          {contactLinks.map((link) => (
+            <motion.a
+              key={link.label}
+              href={link.url}
+              className={`contact-card card spotlight accent-${link.accent}`}
+              target="_blank"
+              rel="noreferrer"
+              variants={fadeUp}
+              whileHover={{ y: -6 }}
+              whileTap={{ scale: 0.98 }}
+              onMouseMove={trackSpotlight}
+            >
+              <span className={`check-box box-${link.accent}`}>
+                <i className={link.iconClass} aria-hidden="true" />
+              </span>
+              <span className="contact-label">{link.label}</span>
+              <i className="bi bi-arrow-up-right contact-arrow" aria-hidden="true" />
+            </motion.a>
           ))}
-        </div>
+        </motion.div>
 
-        {/* Availability Label */}
-        <div className="row">
-          <div className="col-12 text-start d-flex align-items-center gap-2 availability-wrapper">
-            <span className="pulse-dot"></span>
-            <p className="availability-text m-0 text-secondary">
-              Available for new opportunities
-            </p>
-          </div>
-        </div>
-
+        <motion.div className="availability" variants={fadeUp} {...inViewProps}>
+          <span className="pulse-dot" />
+          <p>Available for new opportunities</p>
+        </motion.div>
       </div>
     </section>
   );

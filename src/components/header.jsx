@@ -1,111 +1,161 @@
- import "../styles/header.css";
+import "../styles/header.css";
+import { useEffect, useState } from "react";
+import {
+  AnimatePresence,
+  motion,
+  useMotionValueEvent,
+  useScroll,
+  useSpring,
+} from "motion/react";
+import { Dots } from "./ui.jsx";
+import { ease, fadeUp, stagger } from "./motion.js";
+
+const links = [
+  { id: "about", label: "About" },
+  { id: "technologies", label: "Technologies" },
+  { id: "skills", label: "Skills" },
+  { id: "projects", label: "Projects" },
+  { id: "contact", label: "Contact" },
+];
 
 function Header() {
+  const [active, setActive] = useState("");
+  const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
+
+  const { scrollY, scrollYProgress } = useScroll();
+  const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 25, restDelta: 0.001 });
+
+  useMotionValueEvent(scrollY, "change", (y) => setScrolled(y > 24));
+
+  // Highlight the nav link of the section in the middle of the viewport.
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) setActive(entry.target.id);
+        });
+      },
+      { rootMargin: "-45% 0px -50% 0px" }
+    );
+    document.querySelectorAll("main section[id]").forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!open) return;
+    document.body.style.overflow = "hidden";
+    const onKey = (e) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
+  const close = () => setOpen(false);
+
   return (
     <>
-      <nav className="body navbar navbar-expand-lg shadow-sm py-3 ">
-        {/* Changed container to container-fluid and added px-4 for edge-to-edge spacing */}
-        <div className="container-fluid px-3 px-sm-4">
-
-          {/* Combined Logo & Name */}
-          <a className="navbar-brand d-flex align-items-center gap-2 fw-bold text-white navv m-0" href="#">
-            <span className="logo-dots">
-              <span className="dot dot-blue"></span>
-              <span className="dot dot-yellow"></span>
-              <span className="dot dot-magenta"></span>
-            </span>
+      <motion.header
+        className={`site-header ${scrolled ? "is-scrolled" : ""}`}
+        initial={{ y: -90, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={{ duration: 0.7, ease }}
+      >
+        <div className="container nav-inner">
+          <a className="brand" href="#">
+            <Dots />
             <span>Hidaya</span>
           </a>
 
-          {/* Mobile Toggle */}
-          <button
-            className="navbar-toggler border-0"
-            type="button"
-            data-bs-toggle="offcanvas"
-            data-bs-target="#mobileMenu"
-            aria-controls="mobileMenu"
-            aria-label="Open navigation"
-          >
-            <span className="navbar-toggler-icon"></span>
-          </button>
-
-          {/* Desktop Menu Wrapper */}
-          <div className="collapse navbar-collapse" id="navbarContent">
-
-            {/* Navigation Links perfectly centered */}
-            <ul className="navbar-nav mx-auto gap-5">
-              <li className="nav-item">
-                <a className="nav-link text-secondary" href="#about">
-                  About
-                </a>
-              </li>
-
-              <li className="nav-item">
-                <a className="nav-link text-secondary" href="#technologies">
-                  Technologies
-                </a>
-              </li>
-
-              <li className="nav-item">
-                <a className="nav-link text-secondary" href="#skills">
-                  Skills
-                </a>
-              </li>
-
-              <li className="nav-item">
-                <a className="nav-link text-secondary" href="#projects">
-                  Projects
-                </a>
-              </li>
-
-              <li className="nav-item">
-                <a className="nav-link text-secondary" href="#contact">
-                  Contact
-                </a>
-              </li>
+          <nav className="nav-links" aria-label="Primary">
+            <ul>
+              {links.map((link) => {
+                const isActive = active === link.id;
+                return (
+                  <li key={link.id}>
+                    <a
+                      href={`#${link.id}`}
+                      className={isActive ? "is-active" : ""}
+                      aria-current={isActive ? "true" : undefined}
+                    >
+                      {isActive && (
+                        <motion.span
+                          layoutId="nav-pill"
+                          className="nav-pill"
+                          transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                        />
+                      )}
+                      <span className="nav-label">{link.label}</span>
+                    </a>
+                  </li>
+                );
+              })}
             </ul>
+          </nav>
 
-            {/* Desktop Button pushed to the far right */}
-            <a href="#contact" className="btnn btn btn-info text-white fw-semibold px-4 py-2">
-              Get in Touch
-            </a>
+          <a href="#contact" className="btn btn-primary nav-cta">
+            Get in Touch
+          </a>
 
-          </div>
-        </div>
-      </nav>
-
-      {/* Mobile Offcanvas Menu */}
-      <div
-        className="offcanvas offcanvas-end custom-offcanvas "
-        tabIndex="-1"
-        id="mobileMenu"
-      >
-        <div className="offcanvas-header">
-          <h5 className="offcanvas-title">Menu</h5>
           <button
             type="button"
-            className="btn-close btn-close-secondary"
-            data-bs-dismiss="offcanvas"
-            aria-label="Close navigation"
-          ></button>
+            className="menu-toggle"
+            onClick={() => setOpen(true)}
+            aria-label="Open navigation"
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+          >
+            <i className="bi bi-list" />
+          </button>
         </div>
+        <motion.div className="scroll-progress" style={{ scaleX: progress }} />
+      </motion.header>
 
-        <div className="offcanvas-body d-flex flex-column">
-          <ul className="navbar-nav gap-3 align-items-start">
-            <li><a className="nav-link text-secondary" href="#about">About</a></li>
-            <li><a className="nav-link text-secondary" href="#technologies">Technologies</a></li>
-            <li><a className="nav-link text-secondary" href="#skills">Skills</a></li>
-            <li><a className="nav-link text-secondary" href="#projects">Projects</a></li>
-            <li><a className="nav-link text-secondary" href="#contact">Contact</a></li>
-          </ul>
-
-          <div className="mt-4"> 
-           <a href="#contact" className="btnn btn btn-info text-white fw-semibold w-100 py-2">
-Get in Touch
-</a>
-          </div>
-        </div>
-      </div>
+      <AnimatePresence>
+        {open && (
+          <>
+            <motion.div
+              className="menu-overlay"
+              onClick={close}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+            />
+            <motion.aside
+              id="mobile-menu"
+              className="mobile-menu"
+              role="dialog"
+              aria-modal="true"
+              aria-label="Menu"
+              initial={{ x: "100%" }}
+              animate={{ x: 0 }}
+              exit={{ x: "100%" }}
+              transition={{ type: "spring", stiffness: 300, damping: 32 }}
+            >
+              <div className="mobile-menu-head">
+                <span className="mobile-menu-title">Menu</span>
+                <button type="button" className="menu-close" onClick={close} aria-label="Close navigation">
+                  <i className="bi bi-x-lg" />
+                </button>
+              </div>
+              <motion.ul initial="hidden" animate="show" variants={stagger(0.06, 0.15)}>
+                {links.map((link) => (
+                  <motion.li key={link.id} variants={fadeUp}>
+                    <a href={`#${link.id}`} onClick={close} className={active === link.id ? "is-active" : ""}>
+                      {link.label}
+                    </a>
+                  </motion.li>
+                ))}
+              </motion.ul>
+              <a href="#contact" className="btn btn-primary btn-block" onClick={close}>
+                Get in Touch
+              </a>
+            </motion.aside>
+          </>
+        )}
+      </AnimatePresence>
     </>
   );
 }

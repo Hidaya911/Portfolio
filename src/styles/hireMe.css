@@ -1,111 +1,106 @@
-:root {
-  --font: 'Inter', sans-serif;
-  --primary-weight: 800;
-  --black: #0a0a0a;
-  --white: #ffffff;
-  --cyan: #00bcd4;
-  --lightblue: rgb(87, 192, 245);
-  --magenta: #e91e8c;
-  --purple: hsl(291, 100%, 66%);
-  --yellow: #ffd600;
-  --gray-100: #f5f5f5;
-  --gray-200: #e8e8e8;
-  --gray-400: #9e9e9e;
-  --gray-600: #555;
-  --gray-800: #222;
-  --gray-900: #151515;
-  --radius: 12px;
-}
+/* hireMe */
 
-.hire-me-section {
-  background-color: var(--black); 
-  padding: 80px 0;
-  min-height: auto;
-   font-family: var(--font);
-  border-bottom: 0.1px solid var(--gray-600) !important; 
+.hire-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: clamp(2rem, 6vw, 5rem);
+  align-items: start;
 }
-.hire-tag {
-  font-size: 0.75rem;
-  letter-spacing: 1.5px;
+.hire-heading {
+  position: sticky;
+  top: calc(var(--header-h) + 2.5rem);
 }
-.tag-dots {
-  display: inline-flex;
-  gap: 4px;
+.timeline {
+  position: relative;
 }
-
-.line-separator {
-  width: 25px;
-  height: 1px;
-  background-color: var(--gray-600);
-  display: inline-block;
+.timeline-rail {
+  position: absolute;
+  top: 22px;
+  bottom: 22px;
+  left: 21px;
+  width: 2px;
+  background: var(--border);
+  border-radius: 2px;
 }
-.tag-text {
-  color: var(--lightblue); /* Vibrant teal/cyan label */
+.timeline-fill {
+  height: 100%;
+  background: linear-gradient(180deg, var(--lightblue), var(--purple), var(--yellow));
+  transform-origin: top;
+  border-radius: 2px;
 }
-
-.hire-title {
-  font-family: var(--font);
-  letter-spacing: -0.5px;
+.timeline ol {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
 }
-
-/* spacing byn l rows*/
-.value-row {
-  padding: 8px 0;
+.timeline-item {
+  position: relative;
+  display: flex;
+  gap: 1.5rem;
+  align-items: flex-start;
 }
-
-/* boxes of icons*/
-.custom-icon-box {
-  width: 44px;
-  height: 44px;
-  border-width: 1.5px;
-  border-style: solid;
+.timeline-item .check-box {
+  position: relative;
+  z-index: 1;
+  /* solid tint so the rail doesn't show through */
+  background: color-mix(in srgb, currentColor 10%, #0f0f0f);
 }
-
-
-.box-blue {
-  background-color: var(--gray-900);
-  border-color:var(--lightblue);
+.timeline-item:hover .check-box {
+  transform: scale(1.08);
+  box-shadow: 0 0 22px currentColor;
 }
-
-.box-yellow {
-  background-color:var(--gray-900);
-  border-color: var(--yellow);
+.timeline-content {
+  flex: 1;
+  padding: 1.25rem 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+  transition: border-color 0.3s, background 0.3s, transform 0.3s var(--ease);
 }
-
-.box-purple {
-  background-color: var(--gray-900);
-  border-color: var(--purple);
+.timeline-item:hover .timeline-content {
+  border-color: var(--border-strong);
+  background: var(--surface-2);
+  transform: translateX(4px);
 }
-
-
-/* title */
-.value-item-title {
-  font-size: 1.15rem;
-  letter-spacing: -0.2px;
+.timeline-content h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 0.35rem;
 }
-
-.value-item-desc {
+.timeline-content p {
   font-size: 0.95rem;
-  line-height: 1.6;
-  color: var(--gray-600) !important; 
+  line-height: 1.7;
+  color: var(--text-muted);
 }
 
-/* Responsive adjustments */
-@media (max-width: 576px) {
-  .custom-icon-box {
+/* Responsive */
+@media (max-width: 1024px) {
+  .hire-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .hire-heading {
+    position: static;
+  }
+}
+
+@media (max-width: 480px) {
+  .timeline-item {
+    gap: 0.85rem;
+  }
+  .timeline-item .check-box {
     width: 36px;
     height: 36px;
+    border-radius: 10px;
+    font-size: 1rem;
   }
-  .value-item-title {
-    font-size: 1.05rem;
+  .timeline-rail {
+    top: 18px;
+    bottom: 18px;
+    left: 17px;
   }
-}@media (max-width: 767.98px) {
-  .hire-me-section { padding: 64px 0; }
-  .value-row { gap: 1rem !important; }
-  .value-item-desc { font-size: .9rem; }
-}
-@media (max-width: 575.98px) {
-  .hire-me-section { padding: 52px 0 60px; }
-  .value-item-title { font-size: 1rem; }
-  .value-item-desc { line-height: 1.55; }
+  .timeline-content {
+    padding: 1rem 1.1rem;
+  }
 }

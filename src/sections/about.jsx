@@ -1,79 +1,54 @@
- import "../styles/about.css";
+import "../styles/about.css";
+import { motion } from "motion/react";
+import { CountUp, SectionHeading } from "../components/ui.jsx";
+import { fadeUp, inViewProps, stagger, trackSpotlight } from "../components/motion.js";
+
+const stats = [
+  { value: 10, label: "Projects built" },
+  { value: 15, label: "Technologies" },
+];
 
 function About() {
   return (
-    <section id="about" className="about-section d-flex align-items-center">
-      <div className="container-fluid px-3 px-sm-4 px-md-5">
-        <div className="row align-items-center g-5">
-          
-          {/* Left Column: Text Journey Content */}
-          <div className="col-12 col-lg-7 text-start">
-            
-            {/* Section Tag */}
-            <div className="about-tag d-flex align-items-center gap-2 mb-3 mx-0 mx-lg-4">
-              <div className="tag-dots">
-                <span className="dot dot-blue"></span>
-                <span className="dot dot-yellow"></span>
-                <span className="dot dot-magenta"></span>
-              </div>
-              <span className="line-separator"></span>
-              <span className="tag-text fw-bold">ABOUT ME</span>
-            </div>
+    <section id="about" className="section">
+      <div className="container about-grid">
+        <div>
+          <SectionHeading tag="ABOUT ME" title="Background" />
 
-            {/* Section Title */}
-            <h2 className="about-title fw-bold text-white mb-4 mx-0 mx-lg-4 ">
-              Background
-            </h2>
-
-            {/* Paragraphs updated for Full Stack */}
-            <p className="about-description text-secondary mb-3 mx-0 mx-lg-4">
-              I'm a full stack developer who fell in love with the web through curiosity, starting with 
-              "how does this interface handle user data?" and ending up deep in React component life cycles, 
-              RESTful APIs, and relational database systems.
-            </p>
-
-            <p className="about-description text-secondary mb-3 mx-0 mx-lg-4">
-              My journey has been hands-on from the start. Every application I engineer, I push myself 
-              to architectural milestones I haven't tackled before whether that's optimizing backend 
-              query performance, implementing secure user multi-step verification flows, or designing cleaner, scalable system structures.
-            </p>
-
-            <p className="about-description text-secondary mx-0 mx-lg-4">
-              I build web solutions that bridge high-fidelity frontend design with stable backend architecture
-              caring equally about how an interface responds to a click and how beautifully a server queries 
-              its database logic.
-            </p>
-
-          </div>
-
-          {/* Right Column: Two Custom Metrics Cards */}
-          <div className="about-stats col-12 col-lg-5">
-            <div className="row g-4 justify-content-center">
-              
-              {/* Projects Card */}
-              <div className="col-12 col-sm-6 col-lg-12">
-                <div className="stats-card text-center p-5">
-                  <h3 className="stat-number fw-bold mb-2">
-                    10<span className="stat-highlight">+</span>
-                  </h3>
-                  <p className="stat-label text-secondary m-0">Projects built</p>
-                </div>
-              </div>
-
-              {/* Technologies Card */}
-              <div className="col-12 col-sm-6 col-lg-12">
-                <div className="stats-card text-center p-5">
-                  <h3 className="stat-number fw-bold mb-2">
-                    8<span className="stat-highlight">+</span>
-                  </h3>
-                  <p className="stat-label text-secondary m-0">Technologies</p>
-                </div>
-              </div>
-
-            </div>
-          </div>
-
+          <motion.div className="about-text" variants={stagger(0.12)} {...inViewProps}>
+            <motion.p variants={fadeUp}>
+              I'm a Full Stack Developer passionate about building scalable web applications, combining modern frontend experiences with reliable backend architectures. 
+              With 2+ years of experience in robotics training and curriculum development, I also enjoy introducing learners to technology through hands-on, creative experiences.
+            </motion.p>
+            <motion.p variants={fadeUp}>
+              I build web solutions that bridge high-fidelity frontend design with stable backend architecture caring
+              equally about how an interface responds to a click and how beautifully a server queries its database
+              logic.
+            </motion.p>
+            <motion.p variants={fadeUp}>
+             I'm continuously exploring new technologies, expanding my knowledge in Artificial Intelligence, and discovering how AI can enhance software development and create smarter digital solutions.
+              I believe in continuous learning, practical problem-solving, and turning ideas into meaningful technology.
+            </motion.p>
+          </motion.div>
         </div>
+
+        <motion.div className="about-stats" variants={stagger(0.15, 0.2)} {...inViewProps}>
+          {stats.map((stat) => (
+            <motion.div
+              key={stat.label}
+              className="stat-card card spotlight"
+              variants={fadeUp}
+              whileHover={{ y: -6 }}
+              onMouseMove={trackSpotlight}
+            >
+              <div className="stat-number">
+                <CountUp to={stat.value} />
+                <span className="stat-plus">+</span>
+              </div>
+              <p className="stat-label">{stat.label}</p>
+            </motion.div>
+          ))}
+        </motion.div>
       </div>
     </section>
   );
