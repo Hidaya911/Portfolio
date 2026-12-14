@@ -49,7 +49,7 @@ const projectsData = [
     ),
     tags: ["Django", "Mongo", "Bootstrap"],
     githubLink: "https://github.com/Hidaya911/EduFinance",
-    demoLink: "https://edu-finance-ocrzz5xml-teamss1.vercel.app/",
+    demoLink: "https://edu-finance-seven.vercel.app/login/",
   },
   {
     title: "Blood Donation AI-Message-Sentiment-Analysis",

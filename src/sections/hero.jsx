@@ -97,7 +97,7 @@ function Hero() {
           </h1>
 
           <motion.p className="hero-subtitle" variants={fadeUp}>
-            Full Stack Developer <span className="muted">— turning concepts into complete experiences</span>
+            Full Stack Developer <span className="muted">, turning concepts into complete experiences</span>
           </motion.p>
 
           <motion.p className="hero-description" variants={fadeUp}>
